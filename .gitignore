@@ -1,0 +1,96 @@
+# IDEs and Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*.iml
+*.iws
+*.ipr
+*.sublime-project
+*.sublime-workspace
+.project
+.settings/
+.classpath
+
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/
+
+# Test Reports
+test-reports/
+.reports/
+
+# Screenshots
+screenshots/
+
+# Logs
+logs/
+*.log
+
+# OS Files
+.DS_Store
+Thumbs.db
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# Node (Appium)
+node_modules/
+npm-debug.log
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+
+# Gradle
+.gradle/
+build/
+
+# JEnv
+.java-version
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Test data files (exclude actual test data)
+# src/test/resources/testdata/*
+# !src/test/resources/testdata/sample/
+
+# Mobile APK files (too large to commit)
+*.apk
+src/test/resources/apps/*.apk
+
+# Database files
+*.db
+*.sqlite
+
+# Misc
+.cache/
+.gradle
+.m2/
+.npm/
+.yarnrc
+.history/
+
+# CI/CD
+.github/workflows/logs/

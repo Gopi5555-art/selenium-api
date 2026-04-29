@@ -1,0 +1,60 @@
+name: QA Automation Tests
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  schedule:
+    # Run tests daily at 2 AM UTC
+    - cron: '0 2 * * *'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        java-version: [11, 17]
+        browser: [chrome, firefox]
+
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up JDK ${{ matrix.java-version }}
+      uses: actions/setup-java@v3
+      with:
+        java-version: ${{ matrix.java-version }}
+        distribution: 'temurin'
+        cache: maven
+    
+    - name: Install Chrome
+      uses: browser-actions/setup-chrome@latest
+    
+    - name: Install Firefox
+      uses: browser-actions/setup-firefox@latest
+    
+    - name: Build and Test
+      run: mvn clean test -Dbrowser=${{ matrix.browser }}
+    
+    - name: Upload Test Reports
+      if: always()
+      uses: actions/upload-artifact@v3
+      with:
+        name: test-reports-${{ matrix.java-version }}-${{ matrix.browser }}
+        path: test-reports/
+        retention-days: 30
+    
+    - name: Upload Screenshots
+      if: failure()
+      uses: actions/upload-artifact@v3
+      with:
+        name: failure-screenshots-${{ matrix.java-version }}-${{ matrix.browser }}
+        path: test-reports/screenshots/
+        retention-days: 30
+    
+    - name: Publish Test Results
+      if: always()
+      uses: EnricoMi/publish-unit-test-result-action@v2
+      with:
+        files: target/cucumber-report.xml
+        check_name: Test Results (${{ matrix.java-version }}-${{ matrix.browser }})
